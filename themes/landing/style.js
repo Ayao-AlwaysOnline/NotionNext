@@ -1138,7 +1138,7 @@ const Style = () => {
 
   /* ============================================================
      Studio Works · 开放产品轨道
-     只作用于 #theme-landing 内 .lj-works，不改任何既有类名。
+     只作用于 #theme-landing 内 .lj-*，不改既有类名。
      ============================================================ */
   #theme-landing .lj-hero-works {
     display: inline-flex;
@@ -1156,33 +1156,10 @@ const Style = () => {
     color: #fff;
     transform: translateY(-1px);
   }
-  #theme-landing .lj-nav-works {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    height: 32px;
-    padding: 0 12px;
-    border-radius: 999px;
-    color: var(--b-tx2);
-    font-size: 12px;
-    letter-spacing: .04em;
-    text-decoration: none;
-    transition: color .35s var(--b-ease), background .35s var(--b-ease);
-  }
-  #theme-landing .lj-nav-works:hover {
-    color: var(--b-tx);
-    background: rgba(255,255,255,.06);
-  }
-  /* 英文/日文站的外置 Notion JS 会隐藏 .btn-sm...ml-3 语言按钮和移动端汉堡；
-     作品入口使用独立类名，并在移动端把汉堡恢复出来，保证三语一致可达。 */
-  @media (max-width: 767px) {
-    #theme-landing .hamburger { display: block !important; }
-  }
   @media (max-width: 640px) {
-    #theme-landing .lj-hero-works {
-      margin-top: 12px;
-    }
+    #theme-landing .lj-hero-works { margin-top: 12px; }
   }
+
   #theme-landing .lj-works {
     position: relative;
     padding: clamp(72px, 9vw, 118px) 0;
@@ -1193,9 +1170,7 @@ const Style = () => {
     margin: 0 auto clamp(34px, 5vw, 54px);
     text-align: center;
   }
-  #theme-landing .lj-works-head .h2 {
-    margin-bottom: 14px;
-  }
+  #theme-landing .lj-works-head .h2 { margin-bottom: 14px; }
   #theme-landing .lj-works-sub {
     max-width: 560px;
     margin: 0 auto;
@@ -1213,125 +1188,172 @@ const Style = () => {
     position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 286px;
-    padding: 24px;
-    border-radius: 20px;
-    border: 1px solid var(--b-edge);
-    background: var(--b-glass);
-    background-image: linear-gradient(145deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 44%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    backdrop-filter: blur(22px) saturate(180%);
-    box-shadow: 0 26px 60px -34px rgba(0,0,0,.95), inset 0 1px 0 0 rgba(255,255,255,.08);
-    transition: transform .55s var(--b-ease), border-color .55s var(--b-ease), box-shadow .55s var(--b-ease);
+    min-height: 300px;
+    padding: 26px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.09);
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.012) 52%, rgba(255,255,255,0) 100%),
+      rgba(14,12,10,.52);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 54px -42px rgba(0,0,0,.9);
+    overflow: hidden;
+    transition: transform .55s var(--b-ease), border-color .55s var(--b-ease),
+                box-shadow .55s var(--b-ease), opacity .85s var(--b-ease);
     outline: none;
   }
   #theme-landing .lj-works-card.is-live {
-    border-color: rgba(236,188,86,.20);
+    border-color: rgba(236,188,86,.22);
     text-decoration: none;
   }
   #theme-landing .lj-works-card.is-live::before {
     content: '';
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 1px;
-    border-radius: 20px 20px 0 0;
-    background: var(--b-grad-r);
-    opacity: .55;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 0% 0%, rgba(236,188,86,.10) 0%, transparent 48%);
+  }
+  #theme-landing .lj-works-card.is-live::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, rgba(236,188,86,.55), rgba(231,68,131,.35));
+    opacity: .75;
   }
   #theme-landing .lj-works-card.is-live:hover {
     transform: translateY(-4px);
     border-color: rgba(236,188,86,.38);
-    box-shadow: 0 34px 76px -34px rgba(0,0,0,.96), 0 0 26px rgba(236,188,86,.16), inset 0 1px 0 0 rgba(255,255,255,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 64px -38px rgba(0,0,0,.96), 0 0 26px rgba(236,188,86,.12);
   }
   #theme-landing .lj-works-card.is-live:focus-visible {
     border-color: rgba(236,188,86,.55);
     box-shadow: 0 0 0 2px rgba(236,188,86,.28);
   }
+  #theme-landing .lj-works-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
   #theme-landing .lj-works-mark {
     display: block;
-    width: 34px;
-    height: 34px;
-    margin-bottom: 20px;
+    width: 32px;
+    height: 32px;
     opacity: .92;
   }
   #theme-landing .lj-works-mark svg { width: 100%; height: 100%; }
   #theme-landing .lj-works-kicker {
-    display: block;
-    margin-bottom: 8px;
     color: rgba(236,188,86,.72);
     font-size: 10px;
-    letter-spacing: .18em;
+    letter-spacing: .16em;
     text-transform: uppercase;
+    text-align: right;
+    line-height: 1.4;
   }
   #theme-landing .lj-works-name {
     margin: 0 0 10px;
     color: var(--b-tx);
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.1;
     letter-spacing: -.02em;
   }
   #theme-landing .lj-works-desc {
     margin: 0;
     color: var(--b-tx2);
     font-size: 13.5px;
-    line-height: 1.7;
+    line-height: 1.72;
   }
   #theme-landing .lj-works-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 18px;
+    margin-top: 16px;
   }
   #theme-landing .lj-works-tags i {
-    padding: 4px 8px;
+    padding: 3px 8px;
     border: 1px solid rgba(255,255,255,.09);
     border-radius: 999px;
     color: var(--b-tx3);
-    font-size: 9.5px;
+    font-size: 9px;
     font-style: normal;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
-  #theme-landing .lj-works-link {
-    display: inline-flex;
+  #theme-landing .lj-works-foot-row {
+    display: flex;
     align-items: center;
-    gap: 7px;
+    justify-content: space-between;
+    gap: 14px;
     margin-top: auto;
-    padding-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  #theme-landing .lj-works-link {
     color: var(--b-gold);
     font-size: 12.5px;
     letter-spacing: .02em;
   }
-  #theme-landing .lj-works-link svg {
-    transition: transform .45s var(--b-ease);
+  #theme-landing .lj-works-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(236,188,86,.24);
+    color: var(--b-gold);
+    flex: none;
+    transition: transform .45s var(--b-ease), border-color .45s var(--b-ease), background .45s var(--b-ease);
   }
-  #theme-landing .lj-works-card.is-live:hover .lj-works-link svg {
-    transform: translateX(4px);
+  #theme-landing .lj-works-card.is-live:hover .lj-works-arrow {
+    transform: translateX(3px);
+    border-color: rgba(236,188,86,.48);
+    background: rgba(236,188,86,.08);
   }
   #theme-landing .lj-works-card.is-soon {
-    border-style: dashed;
-    background: rgba(255,255,255,.018);
+    border-color: rgba(255,255,255,.07);
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 1px, transparent 1px 9px),
+      rgba(255,255,255,.012);
     box-shadow: none;
-    opacity: .62;
+    opacity: .66;
+  }
+  #theme-landing .lj-works-soon-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
   }
   #theme-landing .lj-works-soon-num {
-    color: rgba(245,241,234,.18);
+    color: rgba(245,241,234,.22);
     font-family: 'Poppins', sans-serif;
     font-size: 10px;
     letter-spacing: .2em;
-    margin-bottom: 22px;
+  }
+  #theme-landing .lj-works-soon-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(245,241,234,.20);
   }
   #theme-landing .lj-works-card.is-soon .lj-works-name {
     font-size: 21px;
     color: var(--b-tx2);
   }
-  #theme-landing .lj-works-dash {
+  #theme-landing .lj-works-soon-line {
     display: block;
-    width: 34px;
+    width: 100%;
     height: 1px;
     margin-top: auto;
-    background: rgba(255,255,255,.14);
+    background: repeating-linear-gradient(to right, rgba(255,255,255,.12) 0 4px, transparent 4px 9px);
   }
   #theme-landing .lj-works-foot {
     margin: 20px 0 0;
@@ -1340,10 +1362,7 @@ const Style = () => {
     letter-spacing: .04em;
     text-align: center;
   }
-  #theme-landing .lj-works-card.rv2 {
-    transition: opacity .85s var(--b-ease), transform .85s var(--b-ease),
-                border-color .55s var(--b-ease), box-shadow .55s var(--b-ease);
-  }
+
   @media (max-width: 768px) {
     #theme-landing .lj-works {
       padding: 64px 0 72px;
@@ -1353,10 +1372,7 @@ const Style = () => {
       margin-bottom: 28px;
       text-align: left;
     }
-    #theme-landing .lj-works-sub {
-      margin: 0;
-      font-size: 14px;
-    }
+    #theme-landing .lj-works-sub { margin: 0; font-size: 14px; }
     #theme-landing .lj-works-rail {
       display: flex;
       grid-template-columns: none;
@@ -1378,10 +1394,7 @@ const Style = () => {
       scroll-snap-align: start;
     }
     #theme-landing .lj-works-card.is-soon { flex-basis: 62%; min-width: 62%; }
-    #theme-landing .lj-works-foot {
-      text-align: left;
-      margin-top: 14px;
-    }
+    #theme-landing .lj-works-foot { text-align: left; margin-top: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #theme-landing .lj-works-card,
