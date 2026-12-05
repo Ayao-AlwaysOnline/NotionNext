@@ -1,5 +1,6 @@
 import CONFIG from '../config'
 import ModalVideo from './ModalVideo'
+import WorksCTA from './WorksCTA'
 import { siteConfig } from '@/lib/config'
 
 export default function Hero() {
@@ -50,6 +51,9 @@ export default function Hero() {
                                         href={siteConfig('LANDING_HERO_BUTTON_2_LINK', null, CONFIG)} rel="noreferrer">
                                         {siteConfig('LANDING_HERO_BUTTON_2_TEXT', null, CONFIG)}
                                     </a>
+                                </div>
+                                <div>
+                                    <WorksCTA />
                                 </div>
                             </div>
                         </div>

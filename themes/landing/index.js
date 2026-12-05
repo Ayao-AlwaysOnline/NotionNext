@@ -23,6 +23,7 @@ const Features = dynamic(() => import('./components/Features'), { ssr: true })
 const FeaturesBlocks = dynamic(() => import('./components/FeaturesBlocks'), {
   ssr: true
 })
+const Works = dynamic(() => import('./components/Works'), { ssr: true })
 const Testimonials = dynamic(() => import('./components/Testimonials'), {
   ssr: true
 })
@@ -106,6 +107,7 @@ const LayoutIndex = props => {
       <Hero />
       <Features />
       <FeaturesBlocks />
+      <Works />
       <Testimonials />
       <Pricing />
       <Newsletter />
