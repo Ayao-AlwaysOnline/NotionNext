@@ -423,9 +423,9 @@ body,
     戻る
   </a>
 <div class="lj-lang" role="group" aria-label="Language">
-<a href="/luojing" data-lj-lang="zh">中</a>
-<a href="/luojing-en" data-lj-lang="en">EN</a>
-<a href="/luojing-ja" data-lj-lang="ja" class="on">日本語</a>
+<a href="/luojing/terms" data-lj-lang="zh">中</a>
+<a href="/luojing-en/terms" data-lj-lang="en">EN</a>
+<a href="/luojing-ja/terms" data-lj-lang="ja" class="on">日本語</a>
 </div></nav>
 
 <main>
@@ -924,5 +924,18 @@ if (document.readyState === 'complete') {
   });
 })();
 </script>
-</body>
+<script>
+/* 政策页语言选择：只记忆，不自动跳转 */
+(function(){
+  var COOKIE = {zh:'zh-CN', en:'en', ja:'ja'};
+  var links = document.querySelectorAll('[data-lj-lang]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function(){
+      var l = this.getAttribute('data-lj-lang');
+      try { localStorage.setItem('luojing:lang', l); } catch (err) {}
+      document.cookie = 'NEXT_LOCALE=' + encodeURIComponent(COOKIE[l] || 'zh-CN') + '; path=/; max-age=31536000; SameSite=Lax';
+    });
+  }
+})();
+</script></body>
 </html>

@@ -264,6 +264,15 @@ const nextConfig = {
           source: '/feed',
           destination: '/rss/feed.xml',
           permanent: true
+        },
+        // 罗经：.html 入口永久重定向到干净路径（只影响罗经 9 个页面）
+        { source: '/luojing/index.html', destination: '/luojing', statusCode: 301 },
+        { source: '/luojing-en/index.html', destination: '/luojing-en', statusCode: 301 },
+        { source: '/luojing-ja/index.html', destination: '/luojing-ja', statusCode: 301 },
+        {
+          source: '/:luojingBase(luojing|luojing-en|luojing-ja)/:luojingPage(privacy|terms|legal).html',
+          destination: '/:luojingBase/:luojingPage',
+          statusCode: 301
         }
       ]
     },
