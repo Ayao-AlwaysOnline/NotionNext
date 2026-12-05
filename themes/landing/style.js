@@ -1323,7 +1323,6 @@ const Style = () => {
       repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 1px, transparent 1px 9px),
       #0e0c0a;
     box-shadow: none;
-    opacity: .82;
   }
   #theme-landing .lj-works-soon-top {
     display: flex;
