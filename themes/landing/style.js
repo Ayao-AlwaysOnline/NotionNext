@@ -1194,7 +1194,7 @@ const Style = () => {
     border: 1px solid rgba(255,255,255,.09);
     background:
       linear-gradient(155deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.012) 52%, rgba(255,255,255,0) 100%),
-      rgba(14,12,10,.52);
+      rgba(14,12,10,.70);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     backdrop-filter: blur(18px) saturate(160%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 54px -42px rgba(0,0,0,.9);
@@ -1321,9 +1321,9 @@ const Style = () => {
     border-color: rgba(255,255,255,.07);
     background:
       repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 1px, transparent 1px 9px),
-      rgba(255,255,255,.012);
+      rgba(12,10,8,.78);
     box-shadow: none;
-    opacity: .66;
+    opacity: .82;
   }
   #theme-landing .lj-works-soon-top {
     display: flex;
