@@ -2540,7 +2540,7 @@ addEventListener('resize', function () {
 })();
 </script>
 <script>
-/* 罗经语言选择：读写主站 NEXT_LOCALE，产品内再存 luojing:lang */
+/* 罗经语言选择：显式语言页优先，只有 /luojing 才做自动检测；点击语言胶囊才写 NEXT_LOCALE */
 (function(){
   var MAP = {zh:'/luojing', en:'/luojing-en', ja:'/luojing-ja'};
   var COOKIE = {zh:'zh-CN', en:'en', ja:'ja'};
@@ -2558,6 +2558,9 @@ addEventListener('resize', function () {
   function setCookie(name, val){
     document.cookie = name + '=' + encodeURIComponent(val) + '; path=/; max-age=31536000; SameSite=Lax';
   }
+  function withoutLang(search){
+    return search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+  }
   function autoLang(){
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
     for (var i = 0; i < list.length; i++) {
@@ -2566,30 +2569,39 @@ addEventListener('resize', function () {
     }
     return 'zh';
   }
-  var q = new URLSearchParams(location.search).get('lang');
-  var stored = localStorage.getItem('luojing:lang');
-  var nc = readCookie('NEXT_LOCALE');
+  function bindPills(){
+    var links = document.querySelectorAll('[data-lj-lang]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function(){
+        var l = this.getAttribute('data-lj-lang');
+        try { localStorage.setItem('luojing:lang', l); } catch (err) {}
+        setCookie('NEXT_LOCALE', COOKIE[l] || 'zh-CN');
+      });
+    }
+  }
+
   var current = "zh";
-  var target = norm(q) || norm(stored) || norm(nc) || (current === 'zh' ? autoLang() : current);
-  if (target && MAP[target] && target !== current) {
-    location.replace(MAP[target] + location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash);
+  var ql = norm(new URLSearchParams(location.search).get('lang'));
+
+  /* 显式语言页（-en / -ja）：只认 ?lang= 覆盖，绝不被浏览器/主站 cookie 反跳 */
+  if (current !== 'zh') {
+    if (ql && ql !== current && MAP[ql]) {
+      location.replace(MAP[ql] + withoutLang(location.search) + location.hash);
+      return;
+    }
+    bindPills();
     return;
   }
-  var links = document.querySelectorAll('[data-lj-lang]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener('click', function(e){
-      var l = this.getAttribute('data-lj-lang');
-      try { localStorage.setItem('luojing:lang', l); } catch (err) {}
-      setCookie('NEXT_LOCALE', COOKIE[l] || 'zh-CN');
-      /* 让默认导航完成 */
-      void e;
-    });
+
+  /* 中文页：?lang > 本地选择 > 主站 NEXT_LOCALE > 浏览器语言 */
+  var stored = localStorage.getItem('luojing:lang');
+  var nc = readCookie('NEXT_LOCALE');
+  var target = ql || norm(stored) || norm(nc) || autoLang();
+  if (target && MAP[target] && target !== 'zh') {
+    location.replace(MAP[target] + location.hash);
+    return;
   }
-  /* 记录中文页的自动选择，避免下次反复检测 */
-  if ("zh" === 'zh' && target && target !== 'zh') {
-    try { localStorage.setItem('luojing:lang', target); } catch (err) {}
-    setCookie('NEXT_LOCALE', COOKIE[target] || 'zh-CN');
-  }
+  bindPills();
 })();
 </script></body>
 </html>
