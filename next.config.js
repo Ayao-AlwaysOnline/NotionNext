@@ -302,6 +302,24 @@ const nextConfig = {
 
       return [
         ...langsRewrites,
+        // 罗经产品落地页：独立静态页，不进入 Notion / i18n 路由
+        {
+          source: '/luojing',
+          destination: '/luojing/index.html'
+        },
+        {
+          source: '/luojing-en',
+          destination: '/luojing-en/index.html'
+        },
+        {
+          source: '/luojing-ja',
+          destination: '/luojing-ja/index.html'
+        },
+        // 罗经三语政策页干净路径（必须排在 .html 伪静态规则之前）
+        {
+          source: '/:luojingBase(luojing|luojing-en|luojing-ja)/:luojingPage(privacy|terms|legal)',
+          destination: '/:luojingBase/:luojingPage.html'
+        },
         // RSS fallback: when static file doesn't exist, route to API
         {
           source: '/rss/feed.xml',

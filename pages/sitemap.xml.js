@@ -33,6 +33,9 @@ export const getServerSideProps = async ctx => {
     fields = fields.concat(localeFields)
   }
 
+  // 罗经：主站下的产品静态页（三语 + 政策页），与 Notion 站点并列收录
+  fields = fields.concat(buildLuojingSitemapFields())
+
   fields = getUniqueFields(fields)
 
   // 缓存
@@ -130,6 +133,40 @@ function generateLocalesSitemap(link, allPages, locale) {
       ?.filter(Boolean) ?? []
 
   return defaultFields.concat(postFields)
+}
+
+/* 罗经：主站下的独立产品页，不经过 Notion，但必须被主站 sitemap 收录 */
+const LUOJING_ORIGIN = 'https://seaportcy.com'
+const LUOJING_LASTMOD = '2026-12-05'
+const LUOJING_LANGS = [
+  { code: 'zh-CN', base: '/luojing' },
+  { code: 'en', base: '/luojing-en' },
+  { code: 'ja', base: '/luojing-ja' }
+]
+const LUOJING_PAGES = ['', '/privacy', '/terms', '/legal']
+
+function buildLuojingSitemapFields() {
+  const fields = []
+  for (const page of LUOJING_PAGES) {
+    for (const lang of LUOJING_LANGS) {
+      const alternateRefs = LUOJING_LANGS.map(item => ({
+        hreflang: item.code,
+        href: `${LUOJING_ORIGIN}${item.base}${page}`
+      }))
+      alternateRefs.push({
+        hreflang: 'x-default',
+        href: `${LUOJING_ORIGIN}/luojing${page}`
+      })
+      fields.push({
+        loc: `${LUOJING_ORIGIN}${lang.base}${page}`,
+        lastmod: LUOJING_LASTMOD,
+        changefreq: page === '' ? 'monthly' : 'yearly',
+        priority: page === '' ? '0.8' : '0.3',
+        alternateRefs
+      })
+    }
+  }
+  return fields
 }
 
 function getUniqueFields(fields) {
