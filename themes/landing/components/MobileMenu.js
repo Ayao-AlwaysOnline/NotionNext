@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { useRouter } from 'next/router'
 import { Transition } from '@headlessui/react'
 import SmartLink from '@/components/SmartLink'
 import CONFIG from '../config'
@@ -9,21 +8,6 @@ import { siteConfig } from '@/lib/config'
 
 export default function MobileMenu() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const router = useRouter()
-  const asPath = router?.asPath || ''
-  const locale = String(router?.locale || '')
-  const isEn = locale.includes('en') || asPath.startsWith('/studios-en')
-  const worksLabel = isEn ? 'Works' : '作品'
-
-  const jumpToWorks = e => {
-    e.preventDefault()
-    setMobileNavOpen(false)
-    // 等移动菜单收起/卸载后再滚动，否则滚动会被菜单过渡打断
-    setTimeout(() => {
-      const el = document.getElementById('works')
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 240)
-  }
 
   const trigger = useRef(null)
   const mobileNav = useRef(null)
@@ -82,11 +66,6 @@ export default function MobileMenu() {
           leaveTo="opacity-0"
         >
           <ul className="px-5 py-2">
-            <li>
-              <a href="#works" onClick={jumpToWorks} className="btn-sm text-gray-200 bg-gray-900 hover:bg-gray-800 w-full my-2 flex items-center justify-center">
-                <span>{worksLabel}</span>
-              </a>
-            </li>
             <li>
               <a href="https://seaportcy.com/studios-en" rel="noopener noreferrer" className="btn-sm text-gray-200 bg-gray-900 hover:bg-gray-800 w-full my-2 flex items-center justify-center">
                 <span>English</span>
