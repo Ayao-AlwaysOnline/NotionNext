@@ -1248,6 +1248,7 @@ const Style = () => {
     opacity: .92;
   }
   #theme-landing .lj-works-mark svg { width: 100%; height: 100%; }
+  #theme-landing .lj-works-mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
   #theme-landing .lj-works-kicker {
     color: rgba(236,188,86,.72);
     font-size: 10px;

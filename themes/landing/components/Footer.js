@@ -1,6 +1,7 @@
 import { subscribeToNewsletter } from '@/lib/plugins/mailchimp'
 import SmartLink from '@/components/SmartLink'
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/router'
 import CONFIG from '../config'
 import Logo from './Logo'
 import { siteConfig } from '@/lib/config'
@@ -12,6 +13,31 @@ import { BrandContactFab } from '@/components/BrandContact'
 export default function Footer() {
   const formRef = useRef()
   const [success, setSuccess] = useState(false)
+  const router = useRouter()
+  const locale = String(router?.locale || '')
+  const lang = locale.includes('ja') ? 'ja' : (locale.includes('en') ? 'en' : 'zh')
+  const biz = {
+    zh: {
+      main: 'Seaportcy丨产品解决方案',
+      packaging: 'Seaportcy丨包装解决方案',
+      flooring: 'Seaportcy丨地板解决方案'
+    },
+    en: {
+      main: 'Seaportcy丨Products',
+      packaging: 'Seaportcy丨Packaging Solutions',
+      flooring: 'Seaportcy丨Flooring Solutions'
+    },
+    ja: {
+      main: 'Seaportcy丨製造ソリューション',
+      packaging: 'Seaportcy丨包装ソリューション',
+      flooring: 'Seaportcy丨床材ソリューション'
+    }
+  }[lang]
+  const bizHref = {
+    zh: { main: 'https://seaportcy.com/', packaging: 'https://seaportcy.com/packaging', flooring: 'https://seaportcy.com/industrial-flooring?lang=zh' },
+    en: { main: 'https://seaportcy.com/en', packaging: 'https://seaportcy.com/packaging-en', flooring: 'https://seaportcy.com/industrial-flooring?lang=en' },
+    ja: { main: 'https://seaportcy.com/ja', packaging: 'https://seaportcy.com/packaging-ja', flooring: 'https://seaportcy.com/industrial-flooring?lang=ja' }
+  }[lang]
   useEffect(() => {
     const form = formRef.current
     const handleSubmit = (e) => {
@@ -82,10 +108,13 @@ export default function Footer() {
                         <h6 className="text-gray-800 font-medium mb-2">旗下其他业务</h6>
                         <ul className="text-sm">
                             <li className="mb-2">
-                                <a href="https://seaportcy.com/" target="_blank" className="text-gray-600 hover:text-gray-900 transition duration-150 ease-in-out">Seaportcy丨产品解决方案</a>
+                                <a href={bizHref.main} target="_blank" className="text-gray-600 hover:text-gray-900 transition duration-150 ease-in-out">{biz.main}</a>
                             </li>
                             <li className="mb-2">
-                                <a href="https://seaportcy.com/packaging" target="_blank" className="text-gray-600 hover:text-gray-900 transition duration-150 ease-in-out">Seaportcy丨包装解决方案</a>
+                                <a href={bizHref.packaging} target="_blank" className="text-gray-600 hover:text-gray-900 transition duration-150 ease-in-out">{biz.packaging}</a>
+                            </li>
+                            <li className="mb-2">
+                                <a href={bizHref.flooring} target="_blank" className="text-gray-600 hover:text-gray-900 transition duration-150 ease-in-out">{biz.flooring}</a>
                             </li>
                             <li className="mb-2">
                                 

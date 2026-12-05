@@ -52,11 +52,18 @@ export default function FlooringPage({ siteInfo }) {
   /* ---------- 语言：SSR 渲染中文，客户端在绘制前切到用户语言（不闪） ---------- */
   useLayoutEffect(() => {
     let code = null;
-    try { code = window.localStorage.getItem('flooring-lang'); } catch (e) { /* 隐私模式 */ }
+    try {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'zh' || q === 'en' || q === 'ja') code = q;
+    } catch (e) { /* ignore */ }
+    if (!code) {
+      try { code = window.localStorage.getItem('flooring-lang'); } catch (e) { /* 隐私模式 */ }
+    }
     if (code !== 'zh' && code !== 'en' && code !== 'ja') {
       const n = (navigator.language || navigator.userLanguage || '').toLowerCase();
       code = n.indexOf('zh') === 0 ? 'zh' : (n.indexOf('ja') === 0 ? 'ja' : 'en');
     }
+    try { window.localStorage.setItem('flooring-lang', code); } catch (e) { /* ignore */ }
     setLang(code);
   }, []);
 

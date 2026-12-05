@@ -90,14 +90,7 @@ export default function Works() {
           <a className='lj-works-card is-live rv2' href={c.href} role='listitem' aria-label={c.name}>
             <span className='lj-works-top'>
               <span className='lj-works-mark' aria-hidden='true'>
-                <svg viewBox='0 0 40 40' fill='none'>
-                  <circle cx='20' cy='20' r='15.2' stroke='#ECBC56' strokeWidth='1' opacity='.42' />
-                  <circle cx='20' cy='20' r='9.4' stroke='#ECBC56' strokeWidth='1' opacity='.72' />
-                  <path d='M20 11 L22.8 20 L20 29 L17.2 20 Z' fill='#ECBC56' />
-                  <path d='M20 20 L22.8 20 L20 29 L17.2 20 Z' fill='#C9536F' opacity='.9' />
-                  <circle cx='20' cy='20' r='2.2' fill='#0C0A08' />
-                  <circle cx='20' cy='20' r='1' fill='#E74483' />
-                </svg>
+                <img src='/luojing-assets/icon.svg' alt='' width='32' height='32' />
               </span>
               <span className='lj-works-kicker'>{c.kicker}</span>
             </span>
