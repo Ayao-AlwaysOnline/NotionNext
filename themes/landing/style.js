@@ -1158,7 +1158,25 @@ const Style = () => {
   }
   #theme-landing .lj-nav-works {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: var(--b-tx2);
+    font-size: 12px;
+    letter-spacing: .04em;
     text-decoration: none;
+    transition: color .35s var(--b-ease), background .35s var(--b-ease);
+  }
+  #theme-landing .lj-nav-works:hover {
+    color: var(--b-tx);
+    background: rgba(255,255,255,.06);
+  }
+  /* 英文/日文站的外置 Notion JS 会隐藏 .btn-sm...ml-3 语言按钮和移动端汉堡；
+     作品入口使用独立类名，并在移动端把汉堡恢复出来，保证三语一致可达。 */
+  @media (max-width: 767px) {
+    #theme-landing .hamburger { display: block !important; }
   }
   @media (max-width: 640px) {
     #theme-landing .lj-hero-works {

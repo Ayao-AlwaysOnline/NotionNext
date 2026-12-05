@@ -48,7 +48,7 @@ export default function Header() {
             {/* Desktop sign in links */}
             <ul className="flex grow justify-end flex-wrap items-center">
               <li>
-                <a href="#works" onClick={jumpToWorks} className="lj-nav-works btn-sm text-gray-200 hover:bg-gray-800 ml-3">
+                <a href="#works" onClick={jumpToWorks} className="lj-nav-works">
                   <span>{worksLabel}</span>
                 </a>
               </li>
