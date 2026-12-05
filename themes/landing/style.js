@@ -1135,6 +1135,259 @@ const Style = () => {
   @media (prefers-reduced-motion: reduce) {
     #bc-root .bc-badge::after { animation: none; opacity: .8; }
   }
+
+  /* ============================================================
+     Studio Works · 开放产品轨道
+     只作用于 #theme-landing 内 .lj-works，不改任何既有类名。
+     ============================================================ */
+  #theme-landing .lj-hero-works {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(236,188,86,.26);
+    background: rgba(236,188,86,.06);
+    color: var(--b-tx);
+    text-decoration: none;
+    transition: border-color .45s var(--b-ease), background .45s var(--b-ease), color .45s var(--b-ease), transform .45s var(--b-ease);
+  }
+  #theme-landing .lj-hero-works:hover {
+    border-color: rgba(236,188,86,.48);
+    background: rgba(236,188,86,.11);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  #theme-landing .lj-nav-works {
+    position: relative;
+    text-decoration: none;
+  }
+  #theme-landing .lj-nav-works::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    margin: 5px auto 0;
+    border-radius: 50%;
+    background: var(--b-gold);
+    opacity: .55;
+    transition: opacity .35s var(--b-ease), transform .35s var(--b-ease);
+  }
+  #theme-landing .lj-nav-works:hover::after {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  @media (max-width: 640px) {
+    #theme-landing .lj-hero-works {
+      margin-top: 12px;
+    }
+  }
+  #theme-landing .lj-works {
+    position: relative;
+    padding: clamp(72px, 9vw, 118px) 0;
+    scroll-margin-top: 92px;
+  }
+  #theme-landing .lj-works-head {
+    max-width: 720px;
+    margin: 0 auto clamp(34px, 5vw, 54px);
+    text-align: center;
+  }
+  #theme-landing .lj-works-head .h2 {
+    margin-bottom: 14px;
+  }
+  #theme-landing .lj-works-sub {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--b-tx2);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  #theme-landing .lj-works-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  #theme-landing .lj-works-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 286px;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid var(--b-edge);
+    background: var(--b-glass);
+    background-image: linear-gradient(145deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 44%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: 0 26px 60px -34px rgba(0,0,0,.95), inset 0 1px 0 0 rgba(255,255,255,.08);
+    transition: transform .55s var(--b-ease), border-color .55s var(--b-ease), box-shadow .55s var(--b-ease);
+    outline: none;
+  }
+  #theme-landing .lj-works-card.is-live {
+    border-color: rgba(236,188,86,.20);
+    text-decoration: none;
+  }
+  #theme-landing .lj-works-card.is-live::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    border-radius: 20px 20px 0 0;
+    background: var(--b-grad-r);
+    opacity: .55;
+  }
+  #theme-landing .lj-works-card.is-live:hover {
+    transform: translateY(-4px);
+    border-color: rgba(236,188,86,.38);
+    box-shadow: 0 34px 76px -34px rgba(0,0,0,.96), 0 0 26px rgba(236,188,86,.16), inset 0 1px 0 0 rgba(255,255,255,.12);
+  }
+  #theme-landing .lj-works-card.is-live:focus-visible {
+    border-color: rgba(236,188,86,.55);
+    box-shadow: 0 0 0 2px rgba(236,188,86,.28);
+  }
+  #theme-landing .lj-works-mark {
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 20px;
+    opacity: .92;
+  }
+  #theme-landing .lj-works-mark svg { width: 100%; height: 100%; }
+  #theme-landing .lj-works-kicker {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(236,188,86,.72);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  #theme-landing .lj-works-name {
+    margin: 0 0 10px;
+    color: var(--b-tx);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+  #theme-landing .lj-works-desc {
+    margin: 0;
+    color: var(--b-tx2);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  #theme-landing .lj-works-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+  #theme-landing .lj-works-tags i {
+    padding: 4px 8px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 999px;
+    color: var(--b-tx3);
+    font-size: 9.5px;
+    font-style: normal;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  #theme-landing .lj-works-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--b-gold);
+    font-size: 12.5px;
+    letter-spacing: .02em;
+  }
+  #theme-landing .lj-works-link svg {
+    transition: transform .45s var(--b-ease);
+  }
+  #theme-landing .lj-works-card.is-live:hover .lj-works-link svg {
+    transform: translateX(4px);
+  }
+  #theme-landing .lj-works-card.is-soon {
+    border-style: dashed;
+    background: rgba(255,255,255,.018);
+    box-shadow: none;
+    opacity: .62;
+  }
+  #theme-landing .lj-works-soon-num {
+    color: rgba(245,241,234,.18);
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    letter-spacing: .2em;
+    margin-bottom: 22px;
+  }
+  #theme-landing .lj-works-card.is-soon .lj-works-name {
+    font-size: 21px;
+    color: var(--b-tx2);
+  }
+  #theme-landing .lj-works-dash {
+    display: block;
+    width: 34px;
+    height: 1px;
+    margin-top: auto;
+    background: rgba(255,255,255,.14);
+  }
+  #theme-landing .lj-works-foot {
+    margin: 20px 0 0;
+    color: var(--b-tx3);
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-align: center;
+  }
+  #theme-landing .lj-works-card.rv2 {
+    transition: opacity .85s var(--b-ease), transform .85s var(--b-ease),
+                border-color .55s var(--b-ease), box-shadow .55s var(--b-ease);
+  }
+  @media (max-width: 768px) {
+    #theme-landing .lj-works {
+      padding: 64px 0 72px;
+      scroll-margin-top: 76px;
+    }
+    #theme-landing .lj-works-head {
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    #theme-landing .lj-works-sub {
+      margin: 0;
+      font-size: 14px;
+    }
+    #theme-landing .lj-works-rail {
+      display: flex;
+      grid-template-columns: none;
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -16px;
+      padding: 4px 16px 14px;
+      scrollbar-width: none;
+    }
+    #theme-landing .lj-works-rail::-webkit-scrollbar { display: none; }
+    #theme-landing .lj-works-card {
+      flex: 0 0 78%;
+      min-width: 78%;
+      min-height: 300px;
+      padding: 22px;
+      scroll-snap-align: start;
+    }
+    #theme-landing .lj-works-card.is-soon { flex-basis: 62%; min-width: 62%; }
+    #theme-landing .lj-works-foot {
+      text-align: left;
+      margin-top: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #theme-landing .lj-works-card,
+    #theme-landing .lj-works-card.is-live:hover,
+    #theme-landing .lj-works-link svg {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
   `}</style>
 }
 
