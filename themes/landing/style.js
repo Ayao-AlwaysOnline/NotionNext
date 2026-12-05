@@ -1160,21 +1160,6 @@ const Style = () => {
     position: relative;
     text-decoration: none;
   }
-  #theme-landing .lj-nav-works::after {
-    content: '';
-    display: block;
-    width: 4px;
-    height: 4px;
-    margin: 5px auto 0;
-    border-radius: 50%;
-    background: var(--b-gold);
-    opacity: .55;
-    transition: opacity .35s var(--b-ease), transform .35s var(--b-ease);
-  }
-  #theme-landing .lj-nav-works:hover::after {
-    opacity: 1;
-    transform: scale(1.3);
-  }
   @media (max-width: 640px) {
     #theme-landing .lj-hero-works {
       margin-top: 12px;

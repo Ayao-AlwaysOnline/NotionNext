@@ -12,7 +12,9 @@ export default function Header() {
   const [top, setTop] = useState(true)
   const router = useRouter()
   const asPath = router?.asPath || ''
-  const worksLabel = asPath.startsWith('/studios-en') ? 'Works' : '作品'
+  const locale = String(router?.locale || '')
+  const isEn = locale.includes('en') || asPath.startsWith('/studios-en')
+  const worksLabel = isEn ? 'Works' : '作品'
 
   const jumpToWorks = e => {
     e.preventDefault()

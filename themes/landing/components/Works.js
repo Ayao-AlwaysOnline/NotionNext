@@ -68,9 +68,16 @@ function langFromPath(path) {
   return 'zh'
 }
 
+function langOf(router) {
+  const locale = String(router?.locale || '')
+  if (locale.includes('ja')) return 'ja'
+  if (locale.includes('en')) return 'en'
+  return langFromPath(router?.asPath || '')
+}
+
 export default function Works() {
   const router = useRouter()
-  const lang = langFromPath(router?.asPath || '')
+  const lang = langOf(router)
   const c = COPY[lang]
 
   return (

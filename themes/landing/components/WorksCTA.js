@@ -6,7 +6,9 @@ import { useRouter } from 'next/router'
 export default function WorksCTA() {
   const router = useRouter()
   const asPath = router?.asPath || ''
-  const label = asPath.startsWith('/studios-en') ? 'Works' : '作品'
+  const locale = String(router?.locale || '')
+  const isEn = locale.includes('en') || asPath.startsWith('/studios-en')
+  const label = isEn ? 'Works' : '作品'
 
   const jumpToWorks = e => {
     e.preventDefault()
