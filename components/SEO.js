@@ -1,8 +1,13 @@
+import BLOG from '@/blog.config'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { getPwaConfig } from '@/lib/pwa'
 import { createSiteUrl, normalizeSiteUrl } from '@/lib/sitemap-utils'
 import { isHttpLink, loadExternalResource } from '@/lib/utils'
+import {
+  buildLanguageAlternates,
+  getSiteSeoCopy
+} from '@/lib/utils/seoCopy'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
@@ -71,6 +76,32 @@ const SEO = props => {
   const language =
     router?.locale || siteConfig('LANG', 'zh-CN', NOTION_CONFIG)
   const lang = String(language).replace('-', '_') // Facebook OpenGraph 要 zh_CN 這樣的格式才抓得到語言
+
+  // 多语言 hreflang：只在「各站首页」（router.route === '/'）输出。
+  // 只有首页能确定各语言版本的对应关系；文章/归档等深层页面对应关系无法保证，
+  // 乱标 hreflang 反而有害。
+  // 注意：本组件的 LINK 是按站点带前缀的（/en、/studios-ja…），直接拿它拼 hreflang
+  // 会得到 /en/en 这类双重前缀，所以这里用全局域名根（BLOG.LINK）拼。
+  const SITE_ORIGIN = (() => {
+    // 优先用 canonical 自己的 origin —— 保证 hreflang 与 canonical 的协议/主机完全一致
+    // （BLOG.LINK 是构建期配置，实测在本部署上协议不对，会写出 http:// 的 hreflang）
+    try {
+      return new URL(url).origin
+    } catch (err) {
+      return normalizeSiteUrl(BLOG.LINK) || ''
+    }
+  })()
+  const languageAlternates =
+    router?.route === '/'
+      ? buildLanguageAlternates(
+          language,
+          // 用构建期的全局默认语言决定"哪个版本无前缀"：
+          // siteConfig('LANG') 取的是各站运行时配置，英文站上取不到全局默认值，
+          // 会把 zh-CN 误拼成 /zh-CN
+          BLOG.LANG,
+          SITE_ORIGIN
+        )
+      : []
   const category = Array.isArray(meta?.category)
     ? meta?.category?.[0]
     : meta?.category || KEYWORDS // section 主要是像是 category 這樣的分類，Facebook 用這個來抓連結的分類
@@ -165,6 +196,15 @@ const SEO = props => {
 
       {/* 基础SEO元数据 */}
       <link rel='canonical' href={url} />
+      {/* 多语言 hreflang：告诉搜索引擎这些语言版本属于同一业务线，而不是互相竞争 */}
+      {languageAlternates.map(item => (
+        <link
+          key={item.hreflang}
+          rel='alternate'
+          hrefLang={item.hreflang}
+          href={item.href}
+        />
+      ))}
       <meta name='keywords' content={keywords} />
       <meta name='description' content={description} />
       <meta name='author' content={AUTHOR} />
@@ -378,23 +418,36 @@ const getIsoTime = value => {
  * @param {*} props
  * @param {*} router
  */
+/** 拼接标题片段并丢掉空值 —— 避免出现「标题 | 」这种尾随分隔符 */
+const joinTitle = (...parts) =>
+  parts
+    .map(part => (part == null ? '' : String(part).trim()))
+    .filter(Boolean)
+    .join(' | ')
+
 const getSEOMeta = (props, router, locale) => {
   const { post, siteInfo, tag, category, page } = props
   const keyword = router?.query?.s
 
   const TITLE = siteConfig('TITLE')
   switch (router.route) {
-    case '/':
+    case '/': {
+      // 首页文案来自 lib/utils/seoCopy.js：把「标题」与「description」拆开，
+      // 这样 description 可以写长，而 <title> 不会被一起拉长
+      const homeCopy = getSiteSeoCopy(router?.locale || siteConfig('LANG'))
       return {
-        title: `${siteInfo?.title} | ${siteInfo?.description}`,
-        description: `${siteInfo?.description}`,
+        title:
+          homeCopy?.title ||
+          joinTitle(siteInfo?.title, siteInfo?.description),
+        description: homeCopy?.description || `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: '',
         type: 'website'
       }
+    }
     case '/archive':
       return {
-        title: `${locale.NAV.ARCHIVE} | ${siteInfo?.title}`,
+        title: joinTitle(locale.NAV.ARCHIVE, siteInfo?.title),
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: 'archive',
@@ -402,7 +455,7 @@ const getSEOMeta = (props, router, locale) => {
       }
     case '/page/[page]':
       return {
-        title: `${page} | Page | ${siteInfo?.title}`,
+        title: joinTitle(page, 'Page', siteInfo?.title),
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: 'page/' + page,
@@ -410,7 +463,7 @@ const getSEOMeta = (props, router, locale) => {
       }
     case '/category/[category]':
       return {
-        title: `${category} | ${locale.COMMON.CATEGORY} | ${siteInfo?.title}`,
+        title: joinTitle(category, locale.COMMON.CATEGORY, siteInfo?.title),
         description: `${siteInfo?.description}`,
         slug: 'category/' + category,
         image: `${siteInfo?.pageCover}`,
@@ -418,7 +471,7 @@ const getSEOMeta = (props, router, locale) => {
       }
     case '/category/[category]/page/[page]':
       return {
-        title: `${category} | ${locale.COMMON.CATEGORY} | ${siteInfo?.title}`,
+        title: joinTitle(category, locale.COMMON.CATEGORY, siteInfo?.title),
         description: `${siteInfo?.description}`,
         slug: 'category/' + category,
         image: `${siteInfo?.pageCover}`,
@@ -427,7 +480,7 @@ const getSEOMeta = (props, router, locale) => {
     case '/tag/[tag]':
     case '/tag/[tag]/page/[page]':
       return {
-        title: `${tag} | ${locale.COMMON.TAGS} | ${siteInfo?.title}`,
+        title: joinTitle(tag, locale.COMMON.TAGS, siteInfo?.title),
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: 'tag/' + tag,
@@ -435,7 +488,7 @@ const getSEOMeta = (props, router, locale) => {
       }
     case '/search':
       return {
-        title: `${keyword || ''}${keyword ? ' | ' : ''}${locale.NAV.SEARCH} | ${siteInfo?.title}`,
+        title: joinTitle(keyword, locale.NAV.SEARCH, siteInfo?.title),
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: 'search',
@@ -444,7 +497,7 @@ const getSEOMeta = (props, router, locale) => {
     case '/search/[keyword]':
     case '/search/[keyword]/page/[page]':
       return {
-        title: `${keyword || ''}${keyword ? ' | ' : ''}${locale.NAV.SEARCH} | ${siteInfo?.title}`,
+        title: joinTitle(keyword, locale.NAV.SEARCH, siteInfo?.title),
         description: TITLE,
         image: `${siteInfo?.pageCover}`,
         slug: 'search/' + (keyword || ''),
@@ -452,12 +505,12 @@ const getSEOMeta = (props, router, locale) => {
       }
     case '/404':
       return {
-        title: `${siteInfo?.title} | ${locale.NAV.PAGE_NOT_FOUND}`,
+        title: joinTitle(siteInfo?.title, locale.NAV.PAGE_NOT_FOUND),
         image: `${siteInfo?.pageCover}`
       }
     case '/tag':
       return {
-        title: `${locale.COMMON.TAGS} | ${siteInfo?.title}`,
+        title: joinTitle(locale.COMMON.TAGS, siteInfo?.title),
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: 'tag',
@@ -465,7 +518,7 @@ const getSEOMeta = (props, router, locale) => {
       }
     case '/category':
       return {
-        title: `${locale.COMMON.CATEGORY} | ${siteInfo?.title}`,
+        title: joinTitle(locale.COMMON.CATEGORY, siteInfo?.title),
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: 'category',
@@ -477,8 +530,8 @@ const getSEOMeta = (props, router, locale) => {
         : post?.category
       return {
         title: post
-          ? `${post?.title} | ${siteInfo?.title}`
-          : `${siteInfo?.title} | loading`,
+          ? joinTitle(post?.title, siteInfo?.title)
+          : joinTitle(siteInfo?.title, 'loading'),
         description: post?.summary,
         type: post?.type,
         slug: post?.slug,
