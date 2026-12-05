@@ -18,8 +18,11 @@ export default function MobileMenu() {
   const jumpToWorks = e => {
     e.preventDefault()
     setMobileNavOpen(false)
-    const el = document.getElementById('works')
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    // 等移动菜单收起/卸载后再滚动，否则滚动会被菜单过渡打断
+    setTimeout(() => {
+      const el = document.getElementById('works')
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 240)
   }
 
   const trigger = useRef(null)
