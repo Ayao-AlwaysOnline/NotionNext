@@ -763,6 +763,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #q4 .about-meta{margin-top:16px;padding-top:12px;gap:12px 20px}
   #q4 .about-meta div b{font-size:12.5px}
 }
+html[lang="en"] .s1-type h1{font-size:clamp(62px,11.6vw,152px);line-height:1.12;letter-spacing:-.055em;padding:.08em .08em .12em;max-width:100%;white-space:nowrap;overflow:visible}
 @media (max-width:768px){
   /* 手机上页脚改成居中对齐，靠左会显得被推出画面 */
   .foot-main{
@@ -1873,7 +1874,7 @@ a.store:hover{border-color:rgba(236,188,86,.3);background:rgba(236,188,86,.07)}
                 <span>APK · <em data-apk-size>2.61 MB</em> · Android 8.0+</span>
               </div>
             </div>
-            <a class="dl-main" id="apkDirect" href="/luojing/downloads/luojing.apk" download>
+            <a class="dl-main" id="apkDirect" href="/luojing/downloads/luojing-1.29.118.apk" download>
               Direct download
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6"/></svg>
             </a>
@@ -1901,14 +1902,15 @@ a.store:hover{border-color:rgba(236,188,86,.3);background:rgba(236,188,86,.07)}
                 <span>HAP · <em data-hap-size>0.62 MB</em> · HarmonyOS 5.0+</span>
               </div>
             </div>
-            <a class="dl-main soon" id="hapDirect" href="#" aria-disabled="true">
-              Coming soon
+            <a class="dl-main" id="hapDirect" href="/luojing/downloads/luojing-1.29.118.hap" download>
+              Direct download
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6"/></svg>
             </a>
           </div>
           <div class="dl-stores">
             <div class="store soon"><b>Huawei AppGallery</b><span>In review</span></div>
           </div>
-          <p class="dl-note">The HarmonyOS build is distributed through AppGallery only; sideloading is not offered.</p>
+          <p class="dl-note">HAP is for HarmonyOS NEXT and later. Enable side-loading in system settings before installing.</p>
         </div>
 
       </div>
@@ -2183,16 +2185,16 @@ const s2 = document.getElementById('s2');
 const s3 = document.getElementById('s3');
 
 const MODULES = [
-  { name:'Liuyao', en:'SIX LINES', lead:'Six casts, one hexagram', desc:'Three coins, six casts. Shi and Ying fixed, the six spirits and hidden spirits placed, strength and timing weighed against the month and day.', tag:'Lines · Strength · Timing' },
-  { name:'Huangli', en:'ALMANAC', lead:'Day by day, every ruling grounded', desc:'Daily rulings, the twelve day officers, hour-by-hour fortune, the 24 solar terms and practical date selection, derived day by day from the day pillar.', tag:'Rulings · Hours · Date selection' },
-  { name:'Bazi', en:'FOUR PILLARS', lead:'Beyond the four pillars, hidden stems', desc:'Past the chart itself: hidden stems, seasonal strength, the twelve stages, rooting and party support, the useful god by balance or by climate, and structure.', tag:'Strength · Useful god · Structure' },
-  { name:'Kongjian', en:'SPATIAL', lead:'Measured bearings, yearly stars', desc:'Measure the true bearing, then apply the Eight Mansions yearly stars. Favourable directions get a use; unfavourable ones get an elemental remedy, not an object placed on top of them.', tag:'Compass · Eight Mansions · Remedies' },
-  { name:'Mingzhai', en:'DWELLING', lead:'Life and house, room by room', desc:'The life trigram against the house trigram, room by room for fit. The bedroom weighs most, the bathroom least; different weights, different conclusions.', tag:'Life trigram · House trigram · Rooms' },
-  { name:'Hehun', en:'MARRIAGE', lead:'On getting along, not scoring', desc:'Both charts read together, for patterns of element interaction and how clashes are handled. What you get is a way of living together, not a compatibility score.', tag:'Day masters · Interaction · Clashes' },
-  { name:'Xuankong', en:'FLYING STAR', lead:'Nine palaces, qi read by palace', desc:'The flying-star chart, with reigning and retiring qi read palace by palace. Where the Five Yellow lands you get a concrete response, not just advice to keep still.', tag:'Flying stars · Nine palaces · Five Yellow' },
-  { name:'Meihua', en:'PLUM BLOSSOM', lead:'A hexagram from the hour', desc:'Hexagrams cast from time or number; Ti and Yong, generating and overcoming, settle the reading; the hexagram number sets the timing; original, nuclear and changed layers each read once.', tag:'Ti and Yong · Timing · Three layers' }
+  { name:'六爻', en:'SIX LINES', lead:'六次抛掷，一卦成象', desc:'三枚铜钱六次成卦，定世应、装六神、排伏神，结合月建日辰断旺衰与应期。', tag:'爻位 · 旺衰 · 应期' },
+  { name:'黄历', en:'ALMANAC', lead:'逐日推演，宜忌有据', desc:'日课宜忌、黄道十二神、时辰吉凶、二十四节气与择日实操，按日干支逐日推。', tag:'宜忌 · 时辰 · 择日' },
+  { name:'八字', en:'FOUR PILLARS', lead:'四柱之外，还看藏干', desc:'四柱排盘之外，做藏干、月令旺衰、十二长生、三得党众、扶抑取用、调候与格局。', tag:'旺衰 · 取用 · 格局' },
+  { name:'空间', en:'SPATIAL', lead:'实测方位，配以游年', desc:'实测方位角，配八宅游年。吉方给用法，凶方给五行泄化，不是摆个物件压住。', tag:'罗盘 · 八宅 · 化解' },
+  { name:'命宅', en:'DWELLING', lead:'命与宅，逐房间比对', desc:'命卦与宅卦比对，逐房间看适配。卧室最重，卫生间最轻，权重不同结论也不同。', tag:'命卦 · 宅卦 · 分房' },
+  { name:'合婚', en:'MARRIAGE', lead:'论相处，不打分数', desc:'双方四柱并看，论五行相处模式与冲克应对。给的是相处方式，不是配对分数。', tag:'日主 · 相处 · 冲克' },
+  { name:'玄空', en:'FLYING STAR', lead:'九宫飞布，逐宫论气', desc:'飞星排盘，逐宫论当运与退死之气。五黄所到之处给具体应对，不止一句「宜静」。', tag:'飞星 · 九宫 · 五黄' },
+  { name:'梅花', en:'PLUM BLOSSOM', lead:'时间起卦，体用定吉', desc:'时间与数字起卦，体用生克定吉凶，卦数定应期，本互变三层各读一次。', tag:'体用 · 应期 · 三层' }
 ];
-const BEARING = ['North','Northeast','East','Southeast','South','Southwest','West','Northwest'];
+const BEARING = ['正北','东北','正东','东南','正南','西南','正西','西北'];
 const NEEDLE_SVG = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0,-26 L3.4,0 L0,13 L-3.4,0 Z" fill="#ecbc56" opacity="0.95"/><path d="M0,18 L2.6,0 L0,13 L-2.6,0 Z" fill="#e74483" opacity="0.6"/><circle r="2.6" fill="#040404"/><circle r="1.2" fill="#f0d9a0"/><circle r="15" fill="none" stroke="#ecbc56" stroke-width="0.5" opacity="0.22"/></svg>';
 
 
@@ -2228,9 +2230,9 @@ s2.innerHTML =
   '</div>' +
   '<div class="m-carousel">' +
     '<div class="m-carousel-head">' +
-      '<div class="eyebrow"><i></i>Eight modules</div>' +
-      '<h2>Swipe through eight ways of reading.</h2>' +
-      '<p>Swipe the cards left and right, one at a time. Each one is a system in its own right.</p>' +
+      '<div class="eyebrow"><i></i>八个模块</div>' +
+      '<h2>横着看，八种推演。</h2>' +
+      '<p>左右滑动卡片，逐一看过去。每一张，都是一套独立的推演体系。</p>' +
     '</div>' +
     '<div class="m-carousel-track" id="mCarouselTrack">' +
       mobileCardHtml(MODULES[7], 7, 'last') +
@@ -2238,7 +2240,7 @@ s2.innerHTML =
       mobileCardHtml(MODULES[0], 0, 'first') +
     '</div>' +
     '<div class="m-carousel-foot">' +
-      '<div class="m-carousel-dots" id="mCarouselDots">' + MODULES.map(function (m, i) { return '<button type="button" data-i="' + i + '" aria-label="Module ' + (i + 1) + '"></button>'; }).join('') + '</div>' +
+      '<div class="m-carousel-dots" id="mCarouselDots">' + MODULES.map(function (m, i) { return '<button type="button" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 个模块"></button>'; }).join('') + '</div>' +
       '<span class="m-carousel-count"><b id="mCarouselIndex">01</b> / 08</span>' +
     '</div>' +
   '</div>' +
@@ -2340,6 +2342,8 @@ dialSlides[0].classList.add('on');
 
   function setActive(i) {
     current = i;
+    window.__luojingCarouselIndex = i;
+    if (window.__luojingBgSetIndex) window.__luojingBgSetIndex(i);
     cards.forEach(function (c) { c.classList.toggle('is-active', parseInt(c.getAttribute('data-i'), 10) === i); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
     if (idxEl) idxEl.textContent = String(i + 1).padStart(2, '0');
@@ -2504,7 +2508,6 @@ dialSlides[0].classList.add('on');
 
     if (mobile) {
       /* 移动端轮播和背景指针盘同时存在：轮播负责卡片，指针盘负责背景动作 */
-      if (visible && !window.__luojingDialActive) startDialAuto();
       if (window.__luojingCarousel && !window.__luojingCarouselActive) {
         window.__luojingCarousel.start();
       }
@@ -2606,6 +2609,11 @@ function showDial(i) {
   aimNeedle3D(i);
 }
 
+/* 移动端：卡片轮播的当前项直接驱动背景指针盘，保证同步和过渡 */
+window.__luojingBgSetIndex = function (i) {
+  if (isMobileView()) showDial(i);
+};
+
 function startDialAuto() {
   stopDialAuto();
   window.__luojingDialActive = true;
@@ -2667,7 +2675,13 @@ function onChapterChange(idx, el) {
     // 手机：相机抬高拉远，盘缩到上半屏
     camTarget.set(0, innerWidth < 769 ? 11.0 : 11.4, innerWidth < 769 ? 4.8 : 5.2);
     mode = 'dial';
-    startDialAuto();
+    if (isMobileView()) {
+      stopDialAuto();
+      showDial(window.__luojingCarouselIndex || 0);
+      updateMobileCamera();
+    } else {
+      startDialAuto();
+    }
     return;
   }
   stopDialAuto();
@@ -2679,12 +2693,46 @@ function onChapterChange(idx, el) {
     // 盘心偏左，右侧留给卡片
     camTarget.set(innerWidth < 769 ? 0 : -2.4, 10.2, 6.0);
   }
+  if (isMobileView()) updateMobileCamera();
 }
 
 /* ---------- 相机缓动 ---------- */
 const camTarget = new THREE.Vector3(0, 5.2, 9.2);
 const camNow = new THREE.Vector3(0, 5.2, 9.2);
+window.__luojingCam = function () { return { x: camera.position.x, y: camera.position.y, z: camera.position.z, tx: camTarget.x, ty: camTarget.y, tz: camTarget.z }; };
 let mode = 'assemble';
+
+/* 移动端：按滚动高度在板块之间连续插值罗盘姿态，避免板块切换硬切 */
+function mobileCamFor(el) {
+  if (!el) return new THREE.Vector3(0, 9.8, 6.0);
+  if (el.id === 's1') return new THREE.Vector3(0, 5.2, 9.2);
+  if (el.id === 's2') return new THREE.Vector3(0, 11.0, 4.8);
+  if (el.id === 's3') return new THREE.Vector3(0, 4.2, 9.6);
+  if (el.id === 'q1') return new THREE.Vector3(0, 9.6, 6.2);
+  if (el.id === 'q2') return new THREE.Vector3(-1.6, 9.8, 6.0);
+  if (el.id === 'q3') return new THREE.Vector3(1.6, 9.4, 6.4);
+  return new THREE.Vector3(0, 8.8, 6.8);
+}
+function updateMobileCamera() {
+  if (!isMobileView()) return;
+  var mid = window.scrollY + window.innerHeight / 2;
+  var pts = allCh.map(function (el) {
+    return { c: el.offsetTop + el.offsetHeight / 2, v: mobileCamFor(el) };
+  });
+  if (!pts.length) return;
+  if (mid <= pts[0].c) { camTarget.copy(pts[0].v); return; }
+  if (mid >= pts[pts.length - 1].c) { camTarget.copy(pts[pts.length - 1].v); return; }
+  for (var i = 0; i < pts.length - 1; i++) {
+    if (mid >= pts[i].c && mid <= pts[i + 1].c) {
+      var t = (mid - pts[i].c) / Math.max(1, pts[i + 1].c - pts[i].c);
+      /* 平滑起止，板块中心之间不再硬切 */
+      t = t * t * (3 - 2 * t);
+      camTarget.copy(pts[i].v).lerp(pts[i + 1].v, t);
+      return;
+    }
+  }
+}
+window.__luojingUpdateCamera = updateMobileCamera;
 
 /* ---------- 首屏盘面组装：只播一次 ---------- */
 let assembleStart = 0;
@@ -2703,7 +2751,7 @@ function tick() {
   const t = clock.getElapsedTime();
 
   /* 相机缓动接近目标 */
-  camNow.lerp(camTarget, 0.045);
+  camNow.lerp(camTarget, isMobileView() ? 0.09 : 0.045);
   camera.position.copy(camNow);
   // 视线跟随相机横向偏移，让盘面保持正圆不歪
   camera.lookAt(camNow.x, 0, 0);
@@ -2716,39 +2764,40 @@ function tick() {
   }
   const ae = ap < 0.5 ? 2*ap*ap : 1 - Math.pow(-2*ap+2,2)/2;
 
+  var tgTick, tgShan, tgGua, tgNeedle, tgGlow, tgStar, tgScale;
   if (mode === 'assemble') {
-    discTick.material.opacity = Math.min(ap * 3.4, 1) * 0.55;
-    discShan.material.opacity = Math.min(Math.max((ap - 0.12) * 2.6, 0), 1) * 0.9;
-    discGua.material.opacity  = Math.min(Math.max((ap - 0.30) * 2.6, 0), 1) * 0.9;
-    needleMat.opacity = Math.min(Math.max((ap - 0.42) * 3.0, 0), 1);
-    glowMat.opacity = Math.min(Math.max((ap - 0.36) * 2.2, 0), 1) * 0.5;
-    starMat.opacity = 0.25 + ae * 0.3;
-    discs.scale.setScalar(0.92 + ae * 0.08);
+    tgTick = Math.min(ap * 3.4, 1) * 0.55;
+    tgShan = Math.min(Math.max((ap - 0.12) * 2.6, 0), 1) * 0.9;
+    tgGua = Math.min(Math.max((ap - 0.30) * 2.6, 0), 1) * 0.9;
+    tgNeedle = Math.min(Math.max((ap - 0.42) * 3.0, 0), 1);
+    tgGlow = Math.min(Math.max((ap - 0.36) * 2.2, 0), 1) * 0.5;
+    tgStar = 0.25 + ae * 0.3;
+    tgScale = 0.92 + ae * 0.08;
   } else if (mode === 'dial') {
-    discTick.material.opacity = 0.55;
-    discShan.material.opacity = 0.9;
-    discGua.material.opacity = 0.9;
-    needleMat.opacity = 1;
-    glowMat.opacity = 0.45;
-    starMat.opacity = 0.4;
-    discs.scale.setScalar(1);
+    tgTick = 0.55; tgShan = 0.9; tgGua = 0.9; tgNeedle = 1; tgGlow = 0.45; tgStar = 0.4; tgScale = 1;
   } else if (mode === 'collapse') {
-    discTick.material.opacity = 0.22;
-    discShan.material.opacity = 0.35;
-    discGua.material.opacity = 0.3;
-    needleMat.opacity = 0.5;
-    glowMat.opacity = 0.2;
-    starMat.opacity = 0.65;
-    discs.scale.setScalar(0.62);
+    tgTick = 0.22; tgShan = 0.35; tgGua = 0.3; tgNeedle = 0.5; tgGlow = 0.2; tgStar = 0.65; tgScale = 0.62;
   } else {
-    // 文字屏：盘铺满背景，亮度压低但看得见
-    discTick.material.opacity = 0.40;
-    discShan.material.opacity = 0.52;
-    discGua.material.opacity = 0.46;
-    needleMat.opacity = 0.55;
-    glowMat.opacity = 0.26;
-    starMat.opacity = 0.28;
-    discs.scale.setScalar(1.42);
+    tgTick = 0.40; tgShan = 0.52; tgGua = 0.46; tgNeedle = 0.55; tgGlow = 0.26; tgStar = 0.28; tgScale = 1.42;
+  }
+  if (isMobileView()) {
+    /* 移动端材质/缩放缓动，避免板块切换时明暗硬切 */
+    function easeOpacity(mat, target) { var m = mat.material || mat; m.opacity += (target - m.opacity) * 0.09; }
+    easeOpacity(discTick, tgTick);
+    easeOpacity(discShan, tgShan);
+    easeOpacity(discGua, tgGua);
+    easeOpacity(needleMat, tgNeedle);
+    easeOpacity(glowMat, tgGlow);
+    easeOpacity(starMat, tgStar);
+    discs.scale.setScalar(discs.scale.x + (tgScale - discs.scale.x) * 0.09);
+  } else {
+    discTick.material.opacity = tgTick;
+    discShan.material.opacity = tgShan;
+    discGua.material.opacity = tgGua;
+    needleMat.opacity = tgNeedle;
+    glowMat.opacity = tgGlow;
+    starMat.opacity = tgStar;
+    discs.scale.setScalar(tgScale);
   }
 
   /* 指针离散转动 */
