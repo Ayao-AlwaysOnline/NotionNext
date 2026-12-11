@@ -59,6 +59,7 @@ a:focus-visible{color:var(--gold);border-color:rgba(236,188,86,.6);outline:2px s
 /* .nav.scrolled 已移除：胶囊导航不再随滚动变背景 */
 .nav-mark{display:flex;align-items:center;gap:9px;font-family:"Poppins","Noto Sans SC",sans-serif;font-weight:600;font-size:14px;border:0}
 .nav-mark svg{width:19px;height:19px;flex:none}
+  .nav-mark img{width:19px;height:19px;flex:none;border-radius:5px;object-fit:cover}
 .nav-back {
     font-size: 12.5px;
     color: var(--muted-2);
@@ -402,16 +403,13 @@ body,
 }
 </style>
 <script>document.documentElement.classList.add('pg-anim');</script>
+<style>.lj-lang{display:none!important}</style>
 </head>
 <body>
 
 <nav class="nav">
   <a class="nav-mark" href="/luojing-en">
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="13" stroke="var(--gold)" stroke-width="1.1" opacity=".45"/>
-      <circle cx="16" cy="16" r="8" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/>
-      <path d="M16 9.5 L18 16 L16 22.5 L14 16 Z" fill="var(--gold)"/>
-    </svg>
+    <img class="nav-icon" src="/luojing-assets/icons/icon-square-32.png" alt="" width="19" height="19">
     Luojing
   </a>
     <div class="pg-tabs">
@@ -438,7 +436,7 @@ body,
 
   <div class="summary">
     <b>The one-sentence version</b>
-    <p>Luojing has no server, makes no network requests, and collects no personal information. The birth dates, addresses and hexagram questions you enter exist only on your own device; uninstalling the app deletes all of it. We have neither the ability nor any means to obtain it.</p>
+    <p>Luojing has no server and makes no network requests. It does not collect or upload personally identifiable information. The birth dates, addresses and hexagram questions you enter exist only on your own device, and uninstalling the app deletes all of it. Accelerometer and orientation sensor data is processed in real time on your own device only; it is never stored and never uploaded.</p>
   </div>
 
   <section>
@@ -494,10 +492,12 @@ body,
     <table>
       <thead><tr><th>Permission</th><th>Purpose</th><th>Required</th></tr></thead>
       <tbody>
-        <tr><td>Orientation sensor</td><td>The "Space" module reads the true heading for compass alignment</td><td>Can be denied; the module then falls back to manual degree input</td></tr>
-        <tr><td>Vibration</td><td>Haptic feedback when a hexagram is formed and the needle settles</td><td>Can be denied; functionality is unaffected</td></tr>
+        <tr><td>Orientation sensor</td><td>The "Space" module reads the true heading, which is used to align the compass</td><td>Not required; if denied, the module falls back to entering degrees manually</td></tr>
+        <tr><td>Accelerometer / gyroscope</td><td>Used only when you actively use shake-to-cast or read a heading, so that the shake gesture and device orientation can be recognised on your device; nothing is uploaded</td><td>Not required; if denied, you can cast by tapping or enter values manually</td></tr>
+        <tr><td>Vibration</td><td>Haptic feedback when a hexagram is formed and the needle settles</td><td>Not required; functionality is unaffected</td></tr>
       </tbody>
     </table>
+    <p>Accelerometer and orientation sensor data is processed in real time on your device only. It is not stored, shared or uploaded, and the app does not read any sensor before you have consented to this privacy notice.</p>
     <p>No other permission is requested: no storage permission (the app uses its private directory), no contacts, no camera, no microphone and no background location.</p>
   </section>
 
@@ -514,7 +514,7 @@ body,
       <li><strong>Access</strong> — "Me → Data" in the app shows everything stored locally</li>
       <li><strong>Deletion</strong> — delete item by item, or wipe everything with "Settings → Clear all data"</li>
       <li><strong>Export</strong> — chart results can be exported as text or as an image</li>
-      <li><strong>Withdrawal</strong> — simply deny the sensor permission; no request to us is needed</li>
+      <li><strong>Withdrawal of consent</strong> — simply deny the sensor permission; no request to us is needed</li>
     </ul>
     <p>If you would still like us to explain a privacy matter, you can reach us at the email address below.</p>
   </section>
@@ -527,7 +527,7 @@ body,
 
   <section>
     <h2><span class="n">09</span>Relationship to the main site's terms</h2>
-    <p>Luojing is an independent product of <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a> ("the Studio"). The Studio is a studio under Seaportcy; the operating and responsible entity of this app is Seaportcy (世舶司（东莞）科技有限公司). This page applies only to the Luojing app and its download page.</p>
+    <p>Luojing is an independent product of <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a>. SeaportcyStudios is a studio under Seaportcy, and the operating and responsible entity of this app is Seaportcy (世舶司（东莞）科技有限公司). This page applies only to the Luojing app and its download page.</p>
     <p>To understand how the official Seaportcy website (seaportcy.com) handles information, see that site's <a href="https://seaportcy.com/privacy-policy" target="_blank" rel="noopener">privacy terms</a> — the scopes differ, so please do not conflate the two.</p>
   </section>
 
@@ -539,8 +539,8 @@ body,
 
   <section>
     <h2><span class="n">11</span>Contact us</h2>
-    <p>For privacy questions, write to:<a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a></p>
-    <p>Developer: <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a> (a studio under Seaportcy)<br>Responsible entity: Seaportcy (世舶司（东莞）科技有限公司)<br>We reply within 15 business days.</p>
+    <p>For privacy questions, write to: <a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a></p>
+    <p>Developer and operator: <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a> (a studio under Seaportcy)<br>Responsible entity: Seaportcy (世舶司（东莞）科技有限公司)<br>We reply within 15 business days.</p>
   </section>
 
 </main>

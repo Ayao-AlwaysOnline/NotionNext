@@ -59,6 +59,7 @@ a:focus-visible{color:var(--gold);border-color:rgba(236,188,86,.6);outline:2px s
 /* .nav.scrolled 已移除：胶囊导航不再随滚动变背景 */
 .nav-mark{display:flex;align-items:center;gap:9px;font-family:"Poppins","Noto Sans SC",sans-serif;font-weight:600;font-size:14px;border:0}
 .nav-mark svg{width:19px;height:19px;flex:none}
+  .nav-mark img{width:19px;height:19px;flex:none;border-radius:5px;object-fit:cover}
 .nav-back {
     font-size: 12.5px;
     color: var(--muted-2);
@@ -391,16 +392,13 @@ body,
 }
 </style>
 <script>document.documentElement.classList.add('pg-anim');</script>
+<style>.lj-lang{display:none!important}</style>
 </head>
 <body>
 
 <nav class="nav">
   <a class="nav-mark" href="/luojing-en">
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="13" stroke="var(--gold)" stroke-width="1.1" opacity=".45"/>
-      <circle cx="16" cy="16" r="8" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/>
-      <path d="M16 9.5 L18 16 L16 22.5 L14 16 Z" fill="var(--gold)"/>
-    </svg>
+    <img class="nav-icon" src="/luojing-assets/icons/icon-square-32.png" alt="" width="19" height="19">
     Luojing
   </a>
     <div class="pg-tabs">
@@ -418,7 +416,7 @@ body,
 
   <div class="head">
     <div class="kicker">Terms of Service</div>
-    <h1>Terms of Service<br><em>Let us set the boundaries first</em></h1>
+    <h1>Terms of Service<br><em>First, let's be clear about the boundaries</em></h1>
     <div class="meta">
       Applies to Luojing (Android / HarmonyOS / desktop web)<br>
       Last updated: November 27, 2026 &nbsp;·&nbsp; Effective: November 27, 2026
@@ -452,7 +450,7 @@ body,
       <li>To distribute your modified versions</li>
     </ul>
     <p>The core requirement of AGPL-3.0 is this: <strong>if you modify the App and make it available to others over a network, you must release the modified source code under the same licence.</strong> The full terms are at <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL-3.0</a>; the source is in the <a href="https://github.com/SeaportcyStudios/luojing" target="_blank" rel="noopener">GitHub repository</a>.</p>
-    <p>The <strong>original copyright holder</strong> is SeaportcyStudios (<a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">website</a>). Closed-source commercial use requires a commercial licence from it. <strong>No third party, including anyone who has forked or extended the code, has authority to grant a commercial licence for the original code</strong>; such a party may license only its own additions or modifications, and may not make any commitment on behalf of the original author.</p>
+    <p>The <strong>original copyright holder</strong> is SeaportcyStudios (<a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">website</a>). Closed-source commercial use requires a commercial licence from the Studio. <strong>No third party, including anyone who has forked or extended the code, has authority to grant a commercial licence for the original code</strong>; such a party may license only its own additions or modifications, and may not make any commitment on behalf of the original author.</p>
     <p>If you wish to use the App in closed source without the AGPL-3.0 obligation to publish source, see the next section, "Commercial licence".</p>
   </section>
 
@@ -460,8 +458,8 @@ body,
     <h2><span class="n">04</span>Commercial licence (what if you need closed source)</h2>
     <p>AGPL-3.0 is a "copyleft" licence: if you distribute a modified version, or make it available to others as a network service, you must publish all of your source code under the same licence. <strong>Many commercial scenarios cannot accept this</strong> — for example, embedding the App in a closed-source product, putting it into an internal system whose source is not disclosed, or offering it as part of a SaaS.</p>
     <p>In such cases there is another route: a <strong>commercial licence</strong>. The copyright holder (organisation) of the App is <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a> (the Studio), which is therefore entitled to license the App on terms other than AGPL-3.0. Once you hold a commercial licence, you may use the App in closed source within the licensed scope, free of the AGPL-3.0 source-disclosure obligation.</p>
-    <p>How to apply: email <a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a> with the subject line "Luojing commercial licence", and tell us the following:</p>
-    <p><strong>The licensor is unique</strong>: a commercial licence can be granted only by the original copyright holder, SeaportcyStudios, whose official channel is <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">https://seaportcy.com/studios</a> and whose email address is given above. No forker or branch maintainer may grant a commercial licence on SeaportcyStudios' behalf; a so-called "closed-source licence" purchased from such a party is not recognised by this project.</p>
+    <p>How to apply: email <a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a> with the subject line "Luojing commercial licence" (罗经商业授权), and tell us the following:</p>
+    <p><strong>A single licensor</strong>: a commercial licence can be granted only by the original copyright holder, SeaportcyStudios, whose official channel is <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">https://seaportcy.com/studios</a> and whose email address is given above. No forker or branch maintainer may grant a commercial licence on SeaportcyStudios' behalf; a so-called "closed-source licence" purchased from such a party is not recognised by this project.</p>
     <ul>
       <li><strong>Intended use</strong> — the product it will be embedded in, or whether it will be offered as a service</li>
       <li><strong>Deployment</strong> — distributed to end users with your product, or run only on your own servers</li>
@@ -469,7 +467,7 @@ body,
       <li><strong>Modifications</strong> — whether the source must be changed, and whether the name and marks must be removed (white-labelling)</li>
     </ul>
     <p>We will then propose a licence scope and price, usually within 5 business days.</p>
-    <p><strong>Two points to be clear about</strong>: first, a commercial licence is an option, not a gate — you may continue to use the App free of charge under AGPL-3.0 as long as you meet that licence's obligations. Second, a commercial licence does not affect rights you already hold under AGPL-3.0; another party obtaining a commercial licence does not diminish any of your rights under that licence.</p>
+    <p><strong>Two things to be clear about</strong>: first, a commercial licence is an option, not a gate — you may continue to use the App free of charge under AGPL-3.0 as long as you meet that licence's obligations. Second, a commercial licence does not affect rights you already hold under AGPL-3.0; another party obtaining a commercial licence does not diminish any of your rights under that licence.</p>
     <p><strong>Third-party components are outside the licensed scope</strong>: the App contains third-party open-source components such as Three.js (MIT), each governed by its own licence. A commercial licence covers only the parts in which <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a> holds copyright, and does not change the licensing conditions of any third-party component; whether or not you hold a commercial licence, you must comply with each component's own licence.</p>
   </section>
 
@@ -492,7 +490,7 @@ body,
     <ul>
       <li>The traditional divination arts are themselves divided into schools, and different systems may reach opposite conclusions on the same question; that is the state of the discipline, not a defect in the software</li>
       <li>Calendar calculations depend on the device time and time zone; if your device clock is wrong, the chart will shift accordingly</li>
-      <li>We promise no particular outcome and accept no responsibility for decisions made on the basis of the App's output</li>
+      <li>We make no promise as to any particular outcome and accept no responsibility for decisions made on the basis of the App's output</li>
     </ul>
   </section>
 
@@ -518,7 +516,7 @@ body,
 
   <section>
     <h2><span class="n">10</span>Use by minors</h2>
-    <p>The App is not offered on a standalone basis to persons under 16. Minors should use the App with a guardian present.</p>
+    <p>The App is not offered for independent use by persons under 16. Minors should use the App with a guardian present.</p>
     <p>Guardians should be aware that the divination content presented in the App belongs to the realm of traditional culture and should not be used as a basis for decisions about a minor's daily life, schooling or personal relationships.</p>
   </section>
 
@@ -535,8 +533,8 @@ body,
 
   <section>
     <h2><span class="n">13</span>Contact us</h2>
-    <p>For questions about these Terms, write to:<a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a></p>
-    <p>Developer: <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a> (a studio under Seaportcy)<br>Responsible entity: Seaportcy (世舶司（东莞）科技有限公司)<br>We reply within 15 business days.</p>
+    <p>For questions about these Terms, write to: <a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a></p>
+    <p>Developer and operator: <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios website">SeaportcyStudios</a> (a studio under Seaportcy)<br>Responsible entity: Seaportcy (世舶司（东莞）科技有限公司)<br>We reply within 15 business days.</p>
   </section>
 
 </main>

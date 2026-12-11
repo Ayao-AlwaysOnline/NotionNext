@@ -58,6 +58,7 @@ a:focus-visible{color:var(--gold);border-color:rgba(236,188,86,.6);outline:2px s
 /* .nav.scrolled 已移除：胶囊导航不再随滚动变背景 */
 .nav-mark{display:flex;align-items:center;gap:9px;font-family:"Poppins","Noto Sans SC",sans-serif;font-weight:600;font-size:14px;border:0}
 .nav-mark svg{width:19px;height:19px;flex:none}
+  .nav-mark img{width:19px;height:19px;flex:none;border-radius:5px;object-fit:cover}
 .nav-back {
     font-size: 12.5px;
     color: var(--muted-2);
@@ -399,16 +400,13 @@ body,
 <link rel="alternate" hreflang="en" href="https://seaportcy.com/luojing-en/legal">
 <link rel="alternate" hreflang="ja" href="https://seaportcy.com/luojing-ja/legal">
 <link rel="alternate" hreflang="x-default" href="https://seaportcy.com/luojing/legal">
+<style>.lj-lang{display:none!important}</style>
 </head>
 <body>
 
 <nav class="nav">
   <a class="nav-mark" href="/luojing-ja">
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="13" stroke="var(--gold)" stroke-width="1.1" opacity=".45"/>
-      <circle cx="16" cy="16" r="8" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/>
-      <path d="M16 9.5 L18 16 L16 22.5 L14 16 Z" fill="var(--gold)"/>
-    </svg>
+    <img class="nav-icon" src="/luojing-assets/icons/icon-square-32.png" alt="" width="19" height="19">
     羅経
   </a>
     <div class="pg-tabs">
@@ -444,7 +442,7 @@ body,
 
   <section>
     <h2><span class="n">01</span>内容の性質</h2>
-    <p><strong>主体について：</strong>SeaportcyStudios は Seaportcy の下部スタジオです。羅経の運営および責任主体は Seaportcy（世舶司（东莞）科技有限公司）です。</p>
+    <p><strong>主体について：</strong>SeaportcyStudios は Seaportcy 傘下のスタジオです。羅経の運営および責任主体は Seaportcy（世舶司（东莞）科技有限公司）です。</p>
     <p>本アプリに収録する六爻（りくこう）、八字（はちじ）、黄暦、玄空（げんくう）、梅花（ばいか）などの内容は<strong>中国の伝統文化および民俗の範疇</strong>に属し、その有効性は現代科学によって検証されておらず、学界でも見解が分かれています。</p>
     <p>当方がこれらの内容を提示するのは、千年続く文化実践であり、文献に拠り、体系を辿ることができ、完全かつ正確に記録・継承する価値があるからです。これは、現実を予測・介入する能力を認めることとは異なります。</p>
     <div class="warn-inline">
@@ -540,7 +538,7 @@ body,
   <section>
     <h2><span class="n">10</span>お問い合わせ先</h2>
     <p>法務に関するお問い合わせ：<a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a></p>
-    <p>開発・運営主体：<a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios 公式サイト">SeaportcyStudios</a>（当スタジオ）<br>通常3営業日以内にご返信します。</p>
+    <p>開発・運営主体：<a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios 公式サイト">SeaportcyStudios</a>（当スタジオ）<br>責任主体：Seaportcy（世舶司（东莞）科技有限公司）<br>通常3営業日以内にご返信します。</p>
   </section>
 
 </main>

@@ -59,6 +59,7 @@ a:focus-visible{color:var(--gold);border-color:rgba(236,188,86,.6);outline:2px s
 /* .nav.scrolled 已移除：胶囊导航不再随滚动变背景 */
 .nav-mark{display:flex;align-items:center;gap:9px;font-family:"Poppins","Noto Sans SC",sans-serif;font-weight:600;font-size:14px;border:0}
 .nav-mark svg{width:19px;height:19px;flex:none}
+  .nav-mark img{width:19px;height:19px;flex:none;border-radius:5px;object-fit:cover}
 .nav-back {
     font-size: 12.5px;
     color: var(--muted-2);
@@ -412,16 +413,13 @@ body,
 <link rel="alternate" hreflang="en" href="https://seaportcy.com/luojing-en/privacy">
 <link rel="alternate" hreflang="ja" href="https://seaportcy.com/luojing-ja/privacy">
 <link rel="alternate" hreflang="x-default" href="https://seaportcy.com/luojing/privacy">
+<style>.lj-lang{display:none!important}</style>
 </head>
 <body>
 
 <nav class="nav">
   <a class="nav-mark" href="/luojing-ja">
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="13" stroke="var(--gold)" stroke-width="1.1" opacity=".45"/>
-      <circle cx="16" cy="16" r="8" stroke="var(--gold)" stroke-width="1.1" opacity=".75"/>
-      <path d="M16 9.5 L18 16 L16 22.5 L14 16 Z" fill="var(--gold)"/>
-    </svg>
+    <img class="nav-icon" src="/luojing-assets/icons/icon-square-32.png" alt="" width="19" height="19">
     羅経
   </a>
     <div class="pg-tabs">
@@ -452,7 +450,7 @@ body,
 
   <div class="summary">
     <b>要点は一行で</b>
-    <p>羅経にはサーバーがありません。ネットワーク要求を一切発行せず、個人情報も一切収集しません。入力された生年月日、住所、占問の内容はお使いの端末内にのみ存在し、アプリをアンインストールすればすべて削除されます。当方には取得する能力も、取得する経路もありません。</p>
+    <p>羅経にはサーバーがありません。ネットワーク要求を一切発行せず、個人を特定できる情報の収集も送信も行いません。入力された生年月日、住所、占問の内容はお使いの端末内にのみ存在し、アプリをアンインストールすればすべて削除されます。加速度センサーおよび方位センサーのデータは端末内でリアルタイムに計算されるだけで、保存も送信も行いません。</p>
   </div>
 
   <section>
@@ -508,10 +506,12 @@ body,
     <table>
       <thead><tr><th>権限</th><th>用途</th><th>必須かどうか</th></tr></thead>
       <tbody>
-        <tr><td>方位センサー</td><td>「空間」モジュールが実際の方位角を読み取り、羅盤の照準に使用</td><td>拒否可。拒否後は度数を手動入力</td></tr>
+        <tr><td>方位センサー</td><td>「空間」モジュールが実際の方位角を読み取り、羅盤の照準に使用</td><td>拒否可。拒否した場合は度数を手動で入力します</td></tr>
+        <tr><td>加速度 / ジャイロセンサー</td><td>自ら端末を振る「シェイク」操作を行うとき、または方位を読み取るときにのみ使用し、振る動作と姿勢を端末内で識別します。送信は行いません</td><td>拒否可。拒否した場合はタップによる起卦または手動入力に切り替わります</td></tr>
         <tr><td>振動</td><td>卦象の成立時、針が所定位置に来たときの触覚フィードバック</td><td>拒否可。機能への影響なし</td></tr>
       </tbody>
     </table>
+    <p>加速度センサーおよび方位センサーのデータは、端末内でリアルタイムに処理されるのみで、保存・共有・送信は行いません。また、本アプリがあなたのプライバシー説明への同意前にセンサーを読み取ることはありません。</p>
     <p>これ以外の権限は一切要求しません。ストレージ権限（アプリ専用ディレクトリを使用）、連絡先、カメラ、マイク、バックグラウンド位置情報のいずれも要求しません。</p>
   </section>
 
@@ -541,7 +541,7 @@ body,
 
   <section>
     <h2><span class="n">09</span>本ページと本体サイト規約の関係</h2>
-    <p>羅経は <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios 公式サイト">SeaportcyStudios</a>（以下「当スタジオ」）の独立したプロダクトです。当スタジオは Seaportcy の下部スタジオです。本アプリの運営および責任主体は Seaportcy（世舶司（东莞）科技有限公司）です。本ページは羅経アプリおよびそのダウンロードページにのみ適用されます。</p>
+    <p>羅経は <a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios 公式サイト">SeaportcyStudios</a>（以下「当スタジオ」）の独立したプロダクトです。当スタジオは Seaportcy 傘下のスタジオです。本アプリの運営および責任主体は Seaportcy（世舶司（东莞）科技有限公司）です。本ページは羅経アプリおよびそのダウンロードページにのみ適用されます。</p>
     <p>Seaportcy 公式サイト（seaportcy.com）における情報の取り扱いについては、同サイトの<a href="https://seaportcy.com/privacy-policy" target="_blank" rel="noopener">プライバシー規約</a>をご参照ください。両者の適用範囲は異なりますので、混同しないようお願いします。</p>
   </section>
 
@@ -554,7 +554,7 @@ body,
   <section>
     <h2><span class="n">11</span>お問い合わせ</h2>
     <p>プライバシーに関するお問い合わせ：<a href="mailto:seaportcystudios@qq.com">seaportcystudios@qq.com</a></p>
-    <p>開発・運営主体：<a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios 公式サイト">SeaportcyStudios</a>（当スタジオ）<br>15営業日以内にご返信します。</p>
+    <p>開発・運営主体：<a href="https://seaportcy.com/studios" target="_blank" rel="noopener" title="SeaportcyStudios 公式サイト">SeaportcyStudios</a>（当スタジオ）<br>責任主体：Seaportcy（世舶司（东莞）科技有限公司）<br>15営業日以内にご返信します。</p>
   </section>
 
 </main>
