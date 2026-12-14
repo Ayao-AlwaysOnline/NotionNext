@@ -2830,6 +2830,14 @@ function tick() {
   /* 指针钉在盘心：把 3D 原点投影成屏幕坐标 */
   if (dialNeedleEl) {
     var _inDial = (mode === 'dial');
+    if (!_inDial) {
+      /* 某些滚动容器/低性能设备上 IO 不触发，按 s2 的实际视口位置兜底。 */
+      var _s2 = document.getElementById('s2');
+      if (_s2) {
+        var _r = _s2.getBoundingClientRect();
+        _inDial = _r.top < innerHeight * 0.75 && _r.bottom > innerHeight * 0.25;
+      }
+    }
     dialNeedleEl.classList.toggle('on', _inDial);
     if (_inDial) {
       var _v = new THREE.Vector3(0, 0.10, 0).project(camera);
