@@ -225,8 +225,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* 指针：DOM 元素，浮在遮罩之上，不受 3D 层叠影响 */
 #dialNeedle{
-  position:absolute;left:50%;top:50%;
-  /* 桌面时随盘面一起左移，轴心仍锁在盘心 */
+  position:fixed;left:50%;top:50%;
+  /* PC：小指针独立悬在视口盘心；不再跟随 stage 的滚动坐标系。 */
   width:min(200px,38vw);aspect-ratio:1;
   transform:translate(-50%,-50%);
   z-index:2;pointer-events:none;
@@ -2605,7 +2605,7 @@ function showDial(i) {
   dialCur = i;
   dialSlides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
   aimNeedle(i);
-  aimNeedle3D(i);
+  if (isMobileView()) aimNeedle3D(i);
 }
 
 /* 移动端：卡片轮播的当前项直接驱动背景指针盘，保证同步和过渡 */
@@ -2827,7 +2827,7 @@ function tick() {
 
   /* 指针钉在盘心：把 3D 原点投影成屏幕坐标 */
   if (dialNeedleEl && mode === 'dial') {
-    var _v = new THREE.Vector3(0, 0, 0).project(camera);
+    var _v = new THREE.Vector3(0, 0.10, 0).project(camera);
     var _sx = (_v.x * 0.5 + 0.5) * innerWidth;
     var _sy = (-_v.y * 0.5 + 0.5) * innerHeight;
     dialNeedleEl.style.left = _sx + 'px';
@@ -2843,7 +2843,8 @@ function tick() {
     tiltY += (tiltTY - tiltY) * 0.055;
     discs.rotation.x = tiltY * 0.16;
     discs.rotation.z = -tiltX * 0.10;
-    needle.rotation.x = tiltY * 0.16;
+    /* PC 大指针保持静止，只让 DOM 小指针转动；不再跟随鼠标倾斜。 */
+    needle.rotation.x = 0;
   } else {
     tiltX = 0; tiltY = 0;
     discs.rotation.x = 0;

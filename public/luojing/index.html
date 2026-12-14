@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<base href="/luojing/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>罗经 · 把传统术数，做成可复现的推演</title>
@@ -2606,7 +2605,7 @@ function showDial(i) {
   dialCur = i;
   dialSlides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
   aimNeedle(i);
-  if (isMobileView()) aimNeedle3D(i);
+  if (isMobileView()) if (isMobileView()) aimNeedle3D(i);
 }
 
 /* 移动端：卡片轮播的当前项直接驱动背景指针盘，保证同步和过渡 */
